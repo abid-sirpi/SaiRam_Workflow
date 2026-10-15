@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sai Ram Requirements Matrix</title>
+
+  <!-- Fonts (if there is no internet the page falls back to Segoe UI / Georgia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap">
+
+  <link rel="stylesheet" href="css/matrix.css">
+</head>
+<body>
+
+  <!-- ================= TOP BAR (not part of the PDF) ================= -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-logo">SE</div>
+      <div>
+        <h1>Sai Ram Engineering</h1>
+        <div class="brand-subtitle">Requirements Matrix</div>
+      </div>
+    </div>
+
+    <div class="tools">
+      <a class="plain-button" href="index.html">← User Flow</a>
+      <button class="main-button" id="pdfButton">Download PDF</button>
+    </div>
+  </header>
+
+
+  <!-- ================= THE SHEET (this is what goes into the PDF) ================= -->
+  <main class="page">
+    <article class="sheet" id="sheet">
+
+      <!-- dark header band -->
+      <header class="sheet-header">
+        <div class="sheet-heading">
+          <div class="eyebrow">Sai Ram Engineering · ERP</div>
+          <h2 class="sheet-title">Requirements Matrix</h2>
+          <p class="sheet-subtitle">Workflows, screens and notifications by persona — taken from the Sai Ram Engineering user flow</p>
+        </div>
+        <div class="version">
+          <span class="version-pill" id="versionText"></span>
+          <span class="version-date" id="versionDate"></span>
+        </div>
+      </header>
+
+      <!-- personas (made by js/draw-matrix.js) -->
+      <section class="sheet-section">
+        <h3 class="section-title">Personas</h3>
+        <div class="persona-list" id="personaList"></div>
+      </section>
+
+      <!-- one card per workflow (made by js/draw-matrix.js) -->
+      <section class="sheet-section">
+        <h3 class="section-title">Relationship Matrix</h3>
+        <div class="matrix-grid" id="matrixGrid"></div>
+
+        <div class="legend">
+          <h3 class="section-title">Legends</h3>
+          <div class="legend-items">
+            <span><i class="legend-square screen-square"></i>Screens</span>
+            <span><i class="legend-square notification-square"></i>Notifications</span>
+          </div>
+          <p class="legend-help">
+            <b class="screen-number">6</b><sup class="notification-number">2</sup> = 6 screens, 2 notifications
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <b class="screen-number">5</b> · <b class="notification-number">1</b> = screen 5 shows 1 notification
+          </p>
+        </div>
+      </section>
+
+      <!-- dark footer band -->
+      <footer class="sheet-footer">
+        Each workflow: screens – notifications, by persona. Values taken from the Sai Ram Engineering user flow.
+      </footer>
+    </article>
+  </main>
+
+
+  <!-- ================= SCRIPTS ================= -->
+  <!-- PDF libraries, saved inside the project so they work without internet -->
+  <script src="js/lib/html2canvas.min.js"></script>   <!-- takes a picture of the sheet -->
+  <script src="js/lib/jspdf.umd.min.js"></script>     <!-- puts the picture in a PDF -->
+
+  <!-- Our own scripts. Each file does ONE job (read them in this order). -->
+  <script src="js/flow-data.js"></script>       <!-- 1. the content (same file as the user flow page) -->
+  <script src="js/helpers.js"></script>         <!-- 2. small reusable functions -->
+  <script src="js/matrix-counts.js"></script>   <!-- 3. works out screens and notifications per workflow -->
+  <script src="js/draw-matrix.js"></script>     <!-- 4. builds the persona and workflow cards -->
+  <script src="js/matrix-pdf.js"></script>      <!-- 5. saves the sheet as a PDF -->
+  <script src="js/start-matrix.js"></script>    <!-- 6. runs everything when the page opens -->
+
+</body>
+</html>

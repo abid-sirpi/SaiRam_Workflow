@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sai Ram Engineering Workflow</title>
+
+  <!-- Font (if there is no internet the page falls back to Segoe UI / Arial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="top-bar">
+
+    <!-- Row 1: brand on the left, tools on the right -->
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-logo">SE</div>
+        <div>
+          <h1>Sai Ram Engineering</h1>
+          <div class="brand-subtitle">ERP · User Flow <span id="summary"></span></div>
+        </div>
+      </div>
+
+      <div class="tools">
+        <div class="legend">
+          <span class="legend-item"><i class="legend-dot screen-dot"></i>Screen</span>
+          <span class="legend-item"><i class="legend-dot notification-dot"></i>Notification</span>
+        </div>
+
+        <div class="zoom-group">
+          <button id="zoomOutButton" title="Zoom out">−</button>
+          <span id="zoomText">100%</span>
+          <button id="zoomInButton" title="Zoom in">+</button>
+        </div>
+
+        <button class="plain-button" id="fitButton">Fit</button>
+        <button class="plain-button" id="actualSizeButton">100%</button>
+        <button class="main-button" id="pdfButton">Download PDF</button>
+      </div>
+    </div>
+
+    <!-- Row 2: tabs (made by js/workflow-tabs.js) + link to the requirements matrix -->
+    <div class="tabs-row">
+      <nav class="tabs" id="workflowTabs"></nav>
+      <a class="matrix-link" href="requirements-matrix.html"><span class="matrix-link-long">Requirements </span>Matrix →</a>
+    </div>
+  </header>
+
+
+  <!-- ================= DRAWING AREA (the tree is drawn inside #tree) ================= -->
+  <main class="drawing-area" id="drawingArea">
+    <div class="tree" id="tree"></div>
+  </main>
+
+
+  <!-- ================= POPUP (big screenshot) ================= -->
+  <div class="popup" id="popup" hidden>
+    <div class="popup-image" id="popupImage"></div>
+
+    <aside class="popup-panel">
+      <button class="popup-close" id="closeButton" title="Close (Esc)">✕</button>
+
+      <div class="popup-path" id="popupPath"></div>
+      <div id="popupBadge"></div>
+      <h2 id="popupTitle"></h2>
+      <p id="popupDescription"></p>
+
+      <div class="popup-buttons">
+        <button class="plain-button" id="previousButton">← Previous</button>
+        <span id="popupCounter"></span>
+        <button class="main-button" id="nextButton">Next →</button>
+      </div>
+      <div class="popup-hint">Tip: use ← → keys, Esc to close</div>
+    </aside>
+  </div>
+
+
+  <!-- ================= SCRIPTS ================= -->
+  <!-- PDF libraries, saved inside the project so they work without internet -->
+  <script src="js/lib/html2canvas.min.js"></script>   <!-- takes a picture of the tree -->
+  <script src="js/lib/jspdf.umd.min.js"></script>     <!-- puts the picture in a PDF -->
+
+  <!-- Our own scripts. Each file does ONE job (read them in this order). -->
+  <script src="js/flow-data.js"></script>         <!-- 1. the content: workflows, screens, notifications -->
+  <script src="js/helpers.js"></script>           <!-- 2. small reusable functions -->
+  <script src="js/draw-tree.js"></script>         <!-- 3. turns the data into the tree -->
+  <script src="js/zoom-controls.js"></script>     <!-- 4. zoom in / out / fit -->
+  <script src="js/workflow-tabs.js"></script>     <!-- 5. tabs that jump to a workflow -->
+  <script src="js/drag-to-move.js"></script>      <!-- 6. drag the background to move around -->
+  <script src="js/image-popup.js"></script>       <!-- 7. big screenshot popup -->
+  <script src="js/pdf-images.js"></script>        <!-- 8. gets screenshots ready for the PDF picture -->
+  <script src="js/download-pdf.js"></script>      <!-- 9. saves the tree as a PDF -->
+  <script src="js/start-app.js"></script>         <!-- 10. runs everything when the page opens -->
+  <!-- js/screenshot-data.js is loaded only when "Download PDF" is clicked (it is big) -->
+
+</body>
+</html>
