@@ -72,15 +72,8 @@ function hideScreenshotsInCopy(copyOfPage) {
   copyOfPage.querySelectorAll(".card-picture img").forEach((img) => {
     img.style.visibility = "hidden";
   });
-
-  // On a very big tree html2canvas draws a stray grey copy of each soft shadow
-  // somewhere else on the picture. So in the PDF copy the boxes get no shadow
-  // (a slightly darker border instead). The page on screen is not changed.
-  copyOfPage.querySelectorAll(".root-node, .role-node, .workflow-node, .card").forEach((box) => {
+  // html2canvas draws stray grey copies of soft shadows on a very big tree, so the PDF copy has none
+  copyOfPage.querySelectorAll(".node, .card-picture, .wf-summary, .overall-summary").forEach((box) => {
     box.style.boxShadow = "none";
-  });
-  copyOfPage.querySelectorAll(".role-node, .workflow-node").forEach((box) => {
-    box.style.borderColor = "silver";
-    box.style.borderLeftColor = box.classList.contains("workflow-node") ? "darkslateblue" : "silver";
   });
 }

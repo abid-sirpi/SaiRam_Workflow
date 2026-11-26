@@ -12,8 +12,17 @@ function safeText(text) {
 }
 
 // How many cards of one type ("screen" or "notification") are in one workflow
+// (screens = steps, notifications = everything the steps show)
 function countInWorkflow(workflow, type) {
-  return workflow.cards.filter((card) => card.type === type).length;
+  if (type === "screen") return workflow.steps.length;
+  let total = 0;
+  workflow.steps.forEach((step) => { total += step.notifications.length; });
+  return total;
+}
+
+// All workflows that belong to one persona
+function workflowsOfPersona(personaNumber) {
+  return WORKFLOWS.filter((workflow) => (workflow.persona || 1) === personaNumber);
 }
 
 // How many cards of one type are in ALL workflows

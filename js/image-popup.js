@@ -1,7 +1,8 @@
 // =====================================================================
 // image-popup.js  –  BIG SCREENSHOT POPUP
 // Click a card to open it. Previous / Next (or ← →) walk through every
-// card in order. Esc, ✕ or a click on the dark background closes it.
+// node in order (screens and their notifications). Esc, ✕ or a click on
+// the dark background closes it.
 // =====================================================================
 
 const popup = document.getElementById("popup");
@@ -12,24 +13,26 @@ const popupTitle = document.getElementById("popupTitle");
 const popupDescription = document.getElementById("popupDescription");
 const popupCounter = document.getElementById("popupCounter");
 
-let openIndex = 0;   // which card is showing
+let openIndex = 0;
+
+const BADGE_TEXT = {
+  screen: "Screen",
+  notification: "Notification",
+  negative: "Notification · Negative path",
+};
 
 function openPopup(index) {
-  // going past the last card goes back to the first (and the other way)
   openIndex = (index + allCards.length) % allCards.length;
+  const { node, workflow, code, type } = allCards[openIndex];
 
-  const { card, workflow, cardNumber, stepNumber } = allCards[openIndex];
+  popupImage.innerHTML = node.img
+    ? `<img src="${node.img}" alt="${safeText(node.title)}">`
+    : `<p class="no-picture">No screenshot yet</p>`;
 
-  if (card.img) {
-    popupImage.innerHTML = `<img src="${card.img}" alt="${safeText(card.title)}">`;
-  } else {
-    popupImage.innerHTML = `<p class="no-picture">No screenshot yet</p>`;
-  }
-
-  popupPath.textContent = `${workflow.code} · ${workflow.title} · Step ${stepNumber} of ${workflow.cards.length}`;
-  popupBadge.innerHTML = `<span class="badge ${card.type}">${capital(card.type)} ${cardNumber}</span>`;
-  popupTitle.textContent = card.title;
-  popupDescription.textContent = card.desc;
+  popupPath.textContent = `UP ${workflow.persona} · WF ${String(workflow.number).padStart(2, "0")}: ${workflow.title}`;
+  popupBadge.innerHTML = `<span class="badge ${type}">${BADGE_TEXT[type]}</span>`;
+  popupTitle.textContent = `${code} – ${node.title}`;
+  popupDescription.innerHTML = makeCaptions(node.caps);
   popupCounter.textContent = (openIndex + 1) + " / " + allCards.length;
 
   popup.hidden = false;
@@ -39,13 +42,11 @@ function closePopup() {
   popup.hidden = true;
 }
 
-// open on click
 tree.addEventListener("click", (event) => {
   const card = event.target.closest(".card");
   if (card) openPopup(Number(card.dataset.index));
 });
 
-// open with the Enter key (keyboard users)
 tree.addEventListener("keydown", (event) => {
   const card = event.target.closest(".card");
   if (card && event.key === "Enter") openPopup(Number(card.dataset.index));
@@ -55,12 +56,10 @@ document.getElementById("previousButton").onclick = () => openPopup(openIndex - 
 document.getElementById("nextButton").onclick = () => openPopup(openIndex + 1);
 document.getElementById("closeButton").onclick = closePopup;
 
-// click on the dark background closes it
 popup.addEventListener("click", (event) => {
   if (event.target === popup || event.target === popupImage) closePopup();
 });
 
-// keyboard: Esc, left arrow, right arrow
 document.addEventListener("keydown", (event) => {
   if (popup.hidden) return;
   if (event.key === "Escape") closePopup();

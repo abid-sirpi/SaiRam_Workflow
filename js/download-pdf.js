@@ -97,8 +97,8 @@ pdfButton.addEventListener("click", async () => {
       pdf.restoreGraphicsState();
     }
 
-    // ---- 5. step-number circles back on top (the screenshots cover their corners) ----
-    tree.querySelectorAll(".step-circle").forEach((circle) => {
+    // ---- 5. the SCREEN / NOTIFICATION tags back on top (the screenshots cover their lower half) ----
+    tree.querySelectorAll(".stamp").forEach((circle) => {
       const box = circle.getBoundingClientRect();
       const x = box.left - treeBox.left;
       const y = box.top - treeBox.top;
@@ -114,15 +114,10 @@ pdfButton.addEventListener("click", async () => {
       );
 
       // ... and stamp it back on top, cut round
-      pdf.saveGraphicsState();
-      pdf.circle(x + box.width / 2, y + box.height / 2, box.width / 2, null);
-      pdf.clip();
-      pdf.discardPath();
       pdf.addImage(piece.toDataURL("image/png"), "PNG", x, y, box.width, box.height);
-      pdf.restoreGraphicsState();
     });
 
-    pdf.save("SaiRam_Engineering_Workflow.pdf");
+    pdf.save("SaiRam_UWSN_Abid_Version4.pdf");
 
   } catch (error) {
     console.error("PDF failed:", error);

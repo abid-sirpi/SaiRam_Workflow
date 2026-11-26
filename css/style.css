@@ -1,5 +1,5 @@
 /* =====================================================================
-   Sai Ram Engineering Workflow – styles
+   Sai Ram Engineering UWSN Workflow – styles
 
    All colours are plain CSS colour NAMES (no #codes):
 
@@ -679,9 +679,9 @@ button {
 
    The tree turns from left-to-right into top-to-bottom:
 
-     [Sai Ram Engineering]
+     [Canara Hydraulics]
           |
-     [Admin]
+     [Production Planner]
           |
           ├── [WF 01]
           |      card
@@ -756,3 +756,195 @@ button {
   border-top: 10px solid royalblue;
   border-bottom: none;
 }
+
+
+/* =====================================================================
+   UWSN layout (Sai Ram Version 4)
+   – Overall Summary under the application box
+   – User Persona box (UP 1)
+   – screens in the lane, notifications hanging under the step that shows them
+   – red dashed group for exception (negative) paths
+   – WF Summary box at the end of every lane
+   ===================================================================== */
+:root {
+  --card-width: 360px;
+  --arrow-y: 110px;
+}
+
+/* ---------- Tier 1: application + overall summary ---------- */
+.root-wrap { position: relative; }
+.root-node { width: 270px; }
+.root-node b { font-size: 26px; }
+.root-subtitle { font-size: 13px; opacity: 0.9; }
+
+.overall-summary {
+  position: absolute;
+  top: calc(100% + 32px);
+  left: 0;
+  width: 100%;
+  padding: 16px 18px 12px;
+  background: white;
+  border: 2px solid navy;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.overall-title {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: navy;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.overall-summary div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid lavender;
+  font-size: 14px;
+  color: slategray;
+}
+.overall-summary div:last-child { border-bottom: none; }
+.overall-summary b { font-size: 20px; color: navy; font-variant-numeric: tabular-nums; }
+
+/* ---------- Tier 2: user persona ---------- */
+.personas { display: flex; flex-direction: column; }
+.persona-row { display: flex; align-items: flex-start; }
+.persona-row > .stub { margin-top: calc(var(--arm-y) - var(--line) / 2); }
+.role-node { width: 250px; }
+.role-node b { font-size: 17px; }
+.role-icon { width: 48px; height: 48px; font-size: 13px; }
+.role-detail { font-size: 12px; line-height: 1.4; color: slategray; }
+
+/* ---------- Tier 3: workflow box ---------- */
+.workflow-node { width: 240px; }
+.workflow-node b { font-size: 17px; }
+
+/* ---------- Tier 4: steps ---------- */
+.card-row { align-items: flex-start; }
+.step {
+  flex: none;
+  width: var(--card-width);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.card { width: 100%; gap: 8px; }
+
+/* small tag on the top-right corner of a screenshot frame */
+.card-picture { margin-top: 12px; }
+.node-tag {
+  position: absolute;
+  top: -11px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: royalblue;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.notification .node-tag { background: chocolate; }
+.notification.negative .node-tag { background: crimson; }
+
+/* label: "1.1.1.0 – Login Page" */
+.card-label {
+  min-height: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.screen .card-label { background: royalblue; }
+.notification .card-label { background: chocolate; }
+.notification.negative .card-label { background: crimson; }
+
+/* numbered captions */
+.captions {
+  margin: 0;
+  padding: 0 4px 0 22px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: dimgray;
+}
+.captions li { padding-left: 2px; margin-bottom: 2px; }
+.captions li::marker { color: royalblue; font-weight: 700; }
+.notification .captions li::marker { color: chocolate; }
+.notification.negative .captions li::marker { color: crimson; }
+
+/* ---------- notifications under a step ---------- */
+.notif-group {
+  position: relative;
+  margin: 14px 0 0 14px;
+  padding: 12px 0 4px 18px;
+  border-left: 2px dashed chocolate;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.notif-group.negative { border-left-color: crimson; }
+.notif-head {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: chocolate;
+}
+.notif-group.negative .notif-head { color: crimson; }
+.notif-group .card-picture {
+  border-style: dashed;
+  border-color: sandybrown;
+}
+.notif-group.negative .card-picture { border-color: lightcoral; }
+
+/* ---------- WF Summary at the end of the lane ---------- */
+.summary-line {
+  flex: none;
+  width: 48px;
+  margin-top: calc(var(--arrow-y) - 1px);
+  border-top: 2px dashed navy;
+}
+.wf-summary {
+  flex: none;
+  margin-top: calc(var(--arrow-y) - 34px);
+  padding: 10px 16px;
+  background: white;
+  border: 2px solid navy;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  white-space: nowrap;
+}
+.wf-summary-title {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: navy;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.wf-summary-counts { font-size: 15px; font-weight: 700; color: navy; display: flex; align-items: center; gap: 10px; }
+.wf-summary-counts i { width: 1px; height: 16px; background: silver; }
+
+/* popup caption list */
+.popup-panel .captions { font-size: 15px; color: slategray; }
+.badge.negative { background: mistyrose; color: crimson; }
+
+/* phones */
+.phone-layout .persona-row { flex-direction: column; }
+.phone-layout .persona-row > .stub { margin-top: 0; }
+.phone-layout .overall-summary { position: static; margin-top: 16px; }
+.phone-layout .root-node, .phone-layout .root-wrap { width: 100%; }
+.phone-layout .step { width: 100%; }
+.phone-layout .summary-line { width: 2px; height: 26px; margin: 0 0 0 24px; border-top: none; border-left: 2px dashed navy; }
+.phone-layout .wf-summary { margin-top: 0; align-self: flex-start; }

@@ -1,7 +1,7 @@
 // =====================================================================
 // draw-matrix.js  –  BUILDS THE REQUIREMENTS MATRIX
 //
-//   Personas            -> one card per persona (Sai Ram has one today: the Admin)
+//   Personas            -> one card per persona (Sai Ram has one: UP 1 Admin)
 //   Relationship Matrix -> one card per workflow:
 //
 //        1. Sign In                       [ 1¹ ]  <- screens, notifications
@@ -27,7 +27,7 @@ function makePersonaCard(persona) {
     <div class="persona-card">
       <span class="persona-icon"><i class="icon-head"></i><i class="icon-body"></i></span>
       <div>
-        <b>${persona.number} - ${safeText(persona.name)}</b>
+        <b>UP ${persona.number} – User Persona ${persona.number}: ${safeText(persona.name)}</b>
         <small>${safeText(persona.detail)}</small>
         <small class="persona-counts">
           ${withWord(workflows.length, "workflow")} ·
@@ -58,7 +58,7 @@ function makeMatrixCard(workflow, index) {
   return `
     <div class="matrix-card">
       <div class="matrix-card-top">
-        <span class="matrix-title">${index + 1}. ${safeText(workflow.title)}</span>
+        <span class="matrix-title">WF ${String(workflow.number).padStart(2, "0")}: ${safeText(workflow.title)}</span>
         <span class="count-badge" title="${withWord(screens.length, "screen")}, ${withWord(notifications, "notification")}">
           <b class="screen-number">${screens.length}</b><sup class="notification-number">${notifications}</sup>
         </span>
